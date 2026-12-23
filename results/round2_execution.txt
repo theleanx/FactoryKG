@@ -1,0 +1,15 @@
+markers {'mixed_total': 251, 'contains_end': 225, 'contains_start': 0, 'contains_both': 0, 'contains_neither': 26, 'mixed_final': 218} example {'case': 'Case109', 'asof': '2012-03-05T06:15:00+00:00', 'actual': 'Turning & Milling', 'support': 45, 'winner_count': 17, 'distribution': {'Turning & Milling': 17, 'Laser Marking': 11, 'Turning & Milling Q.C.': 9, 'Flat Grinding': 5, 'Lapping': 1, 'Nitration Q.C.': 1, 'Packing': 1}, 'mode': 'fixed_training_markers_retained'}
+processed completed cases 10 queries 184
+processed completed cases 20 queries 309
+processed completed cases 30 queries 408
+processed completed cases 40 queries 493
+processed completed cases 50 queries 602
+processed completed cases 60 queries 671
+processed 724 {'global': 37.57, 'markov': 52.62, 'suffix': 52.49, 'graph': 52.21, 'rolling_graph': 52.76, 'leaky_graph': 53.31, 'rolling_suffix': 52.49, 'leaky_suffix': 52.21, 'logistic': 53.04, 'rolling_logistic': 53.59, 'leaky_logistic': 54.14}
+original_4tu completed cases 10 queries 184
+original_4tu completed cases 20 queries 311
+original_4tu completed cases 30 queries 410
+original_4tu completed cases 40 queries 496
+original_4tu completed cases 50 queries 605
+original_4tu completed cases 60 queries 674
+original_4tu 727 {'global': 7.84, 'markov': 48.56, 'suffix': 48.83, 'graph': 48.83, 'rolling_graph': 49.38, 'leaky_graph': 49.38, 'rolling_suffix': 49.38, 'leaky_suffix': 49.38, 'logistic': 49.79, 'rolling_logistic': 50.21, 'leaky_logistic': 51.03}

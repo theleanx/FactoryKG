@@ -1,0 +1,29 @@
+test_ambiguous_excluded (test_factorykg.TestFactoryKG.test_ambiguous_excluded) ... ok
+test_bounded (test_factorykg.TestFactoryKG.test_bounded) ... ok
+test_evidence_hash (test_factorykg.TestFactoryKG.test_evidence_hash) ... ok
+test_full_distribution (test_factorykg.TestFactoryKG.test_full_distribution) ... ok
+test_future_edges (test_factorykg.TestFactoryKG.test_future_edges) ... ok
+test_http (test_factorykg.TestFactoryKG.test_http) ... 127.0.0.1 - - [23/Dec/2026 00:55:55] "GET /api/overview HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 00:55:55] "GET /api/forecast?case=Case101&asof=2012-03-13T23%3A47%3A00%2B00%3A00 HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 00:55:55] "GET /api/forecast?case=Case101&asof=2012-03-13T23%3A47%3A00%2B00%3A00&mode=leaky HTTP/1.1" 400 -
+127.0.0.1 - - [23/Dec/2026 00:55:55] "GET /api/case?case=Case101&asof=2012-03-13T23%3A47%3A00%2B00%3A00 HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 00:55:55] "GET /api/forecast?case=bad HTTP/1.1" 400 -
+ok
+test_marker_removal (test_factorykg.TestFactoryKG.test_marker_removal) ... ok
+test_partitions (test_factorykg.TestFactoryKG.test_partitions) ... ok
+test_selected_tier_sql (test_factorykg.TestFactoryKG.test_selected_tier_sql) ... ok
+test_size (test_factorykg.TestFactoryKG.test_size) ... ok
+test_source_hash (test_factorykg.TestFactoryKG.test_source_hash) ... ok
+test_sql_oracle (test_factorykg.TestFactoryKG.test_sql_oracle) ... ok
+test_timezone (test_factorykg.TestFactoryKG.test_timezone) ... ok
+test_unbounded_negative_control (test_factorykg.TestFactoryKG.test_unbounded_negative_control) ... ok
+test_end_only (test_round2.Round2.test_end_only) ... ok
+test_independent_queries (test_round2.Round2.test_independent_queries) ... ok
+test_original_dataset (test_round2.Round2.test_original_dataset) ... ok
+test_original_proof (test_round2.Round2.test_original_proof) ... ok
+test_replay_evidence (test_round2.Round2.test_replay_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.217s
+
+OK

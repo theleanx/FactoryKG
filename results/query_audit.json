@@ -1,0 +1,22 @@
+{
+  "markers_removed": {
+    "sql_test_cases": 67,
+    "sql_reference_cases": 109,
+    "sql_query_count": 724,
+    "graph_query_count": 724,
+    "query_context_missing_from_graph": 0,
+    "query_context_missing_from_sql": 0,
+    "test_case_set_mismatch": 0,
+    "reference_case_set_mismatch": 0
+  },
+  "markers_retained": {
+    "sql_test_cases": 67,
+    "sql_reference_cases": 109,
+    "sql_query_count": 721,
+    "graph_query_count": 721,
+    "query_context_missing_from_graph": 0,
+    "query_context_missing_from_sql": 0,
+    "test_case_set_mismatch": 0,
+    "reference_case_set_mismatch": 0
+  }
+}

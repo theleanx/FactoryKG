@@ -3,3 +3,4 @@ __pycache__/
 data/*.csv
 results/*_predictions.csv
 .venv/
+data/*.zip
