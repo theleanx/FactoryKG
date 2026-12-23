@@ -1,0 +1,317 @@
+{
+  "alternate_sha256": "c9582d2c249596eb3f86c9ef2afbc92024a7d0e1f01d17712e699508211dc8b3",
+  "rows": 4520,
+  "cases": 220,
+  "label_count": 55,
+  "matched_single_processed_label_rows": 4422,
+  "ambiguous_rows": 60,
+  "unmatched_rows": 38,
+  "normalization_matches": 4420,
+  "match_rule": "case with spaces removed, alternate wall timestamp = processed UTC minus five hours; empirical offset, not verified original timezone",
+  "mapping": [
+    {
+      "fine": "Change Version - Machine 22",
+      "processed": "Change Version",
+      "rows": 4
+    },
+    {
+      "fine": "Deburring - Manual",
+      "processed": "Lapping",
+      "rows": 1
+    },
+    {
+      "fine": "Deburring - Manual",
+      "processed": "Turning",
+      "rows": 1
+    },
+    {
+      "fine": "Final Inspection - Weighting",
+      "processed": "Final Inspection",
+      "rows": 1
+    },
+    {
+      "fine": "Final Inspection Q.C.",
+      "processed": "Final Inspection Q.C.",
+      "rows": 546
+    },
+    {
+      "fine": "Fix - Machine 15",
+      "processed": "Fix",
+      "rows": 2
+    },
+    {
+      "fine": "Fix - Machine 15M",
+      "processed": "Fix",
+      "rows": 1
+    },
+    {
+      "fine": "Fix - Machine 19",
+      "processed": "Fix",
+      "rows": 1
+    },
+    {
+      "fine": "Fix - Machine 3",
+      "processed": "Fix",
+      "rows": 2
+    },
+    {
+      "fine": "Flat Grinding - Machine 11",
+      "processed": "Flat Grinding",
+      "rows": 109
+    },
+    {
+      "fine": "Flat Grinding - Machine 26",
+      "processed": "Flat Grinding",
+      "rows": 1
+    },
+    {
+      "fine": "Grinding Rework",
+      "processed": "Grinding Rework",
+      "rows": 10
+    },
+    {
+      "fine": "Grinding Rework - Machine 12",
+      "processed": "Grinding Rework",
+      "rows": 11
+    },
+    {
+      "fine": "Grinding Rework - Machine 2",
+      "processed": "Grinding Rework",
+      "rows": 6
+    },
+    {
+      "fine": "Grinding Rework - Machine 27",
+      "processed": "Grinding Rework",
+      "rows": 68
+    },
+    {
+      "fine": "Lapping - Machine 1",
+      "processed": "Lapping",
+      "rows": 354
+    },
+    {
+      "fine": "Laser Marking - Machine 7",
+      "processed": "Laser Marking",
+      "rows": 244
+    },
+    {
+      "fine": "Milling - Machine 10",
+      "processed": "Milling",
+      "rows": 1
+    },
+    {
+      "fine": "Milling - Machine 14",
+      "processed": "Milling",
+      "rows": 18
+    },
+    {
+      "fine": "Milling - Machine 16",
+      "processed": "Milling",
+      "rows": 10
+    },
+    {
+      "fine": "Milling - Machine 8",
+      "processed": "Milling",
+      "rows": 1
+    },
+    {
+      "fine": "Nitration Q.C.",
+      "processed": "Nitration Q.C.",
+      "rows": 4
+    },
+    {
+      "fine": "Packing",
+      "processed": "Packing",
+      "rows": 275
+    },
+    {
+      "fine": "Rework Milling - Machine 28",
+      "processed": "Rework Milling",
+      "rows": 2
+    },
+    {
+      "fine": "Round  Q.C.",
+      "processed": "Round  Q.C.",
+      "rows": 2
+    },
+    {
+      "fine": "Round Grinding - Machine 12",
+      "processed": "Round Grinding",
+      "rows": 80
+    },
+    {
+      "fine": "Round Grinding - Machine 19",
+      "processed": "Round Grinding",
+      "rows": 6
+    },
+    {
+      "fine": "Round Grinding - Machine 2",
+      "processed": "Round Grinding",
+      "rows": 264
+    },
+    {
+      "fine": "Round Grinding - Machine 23",
+      "processed": "Round Grinding",
+      "rows": 3
+    },
+    {
+      "fine": "Round Grinding - Machine 3",
+      "processed": "Round Grinding",
+      "rows": 269
+    },
+    {
+      "fine": "Round Grinding - Manual",
+      "processed": "Round Grinding",
+      "rows": 84
+    },
+    {
+      "fine": "Round Grinding - Q.C.",
+      "processed": "Round Grinding",
+      "rows": 55
+    },
+    {
+      "fine": "SETUP     Turning & Milling - Machine 5",
+      "processed": "SETUP     Turning & Milling",
+      "rows": 3
+    },
+    {
+      "fine": "Setup - Machine 4",
+      "processed": "Setup",
+      "rows": 1
+    },
+    {
+      "fine": "Setup - Machine 8",
+      "processed": "Setup",
+      "rows": 1
+    },
+    {
+      "fine": "Stress Relief",
+      "processed": "Stress Relief",
+      "rows": 3
+    },
+    {
+      "fine": "Turn & Mill. & Screw Assem - Machine 10",
+      "processed": "Turn & Mill. & Screw Assem",
+      "rows": 28
+    },
+    {
+      "fine": "Turn & Mill. & Screw Assem - Machine 9",
+      "processed": "Turn & Mill. & Screw Assem",
+      "rows": 7
+    },
+    {
+      "fine": "Turning & Milling - Machine 10",
+      "processed": "Turning & Milling",
+      "rows": 147
+    },
+    {
+      "fine": "Turning & Milling - Machine 4",
+      "processed": "Turning & Milling",
+      "rows": 251
+    },
+    {
+      "fine": "Turning & Milling - Machine 5",
+      "processed": "Turning & Milling",
+      "rows": 259
+    },
+    {
+      "fine": "Turning & Milling - Machine 6",
+      "processed": "Turning & Milling",
+      "rows": 260
+    },
+    {
+      "fine": "Turning & Milling - Machine 8",
+      "processed": "Turning & Milling",
+      "rows": 178
+    },
+    {
+      "fine": "Turning & Milling - Machine 9",
+      "processed": "Turning & Milling",
+      "rows": 158
+    },
+    {
+      "fine": "Turning & Milling Q.C.",
+      "processed": "Turning & Milling Q.C.",
+      "rows": 513
+    },
+    {
+      "fine": "Turning - Machine 21",
+      "processed": "Turning",
+      "rows": 1
+    },
+    {
+      "fine": "Turning - Machine 4",
+      "processed": "Turning",
+      "rows": 7
+    },
+    {
+      "fine": "Turning - Machine 5",
+      "processed": "Turning",
+      "rows": 2
+    },
+    {
+      "fine": "Turning - Machine 8",
+      "processed": "Turning",
+      "rows": 79
+    },
+    {
+      "fine": "Turning - Machine 9",
+      "processed": "Turning",
+      "rows": 33
+    },
+    {
+      "fine": "Turning Q.C.",
+      "processed": "Turning Q.C.",
+      "rows": 52
+    },
+    {
+      "fine": "Turning Rework - Machine 21",
+      "processed": "Turning Rework",
+      "rows": 3
+    }
+  ],
+  "granularity": {
+    "train_cases": 108,
+    "test_cases": 64,
+    "crossing_cases": 48,
+    "train_queries": 1658,
+    "test_queries": 756,
+    "cutoff_local": "2012-02-29T19:00:00",
+    "models": {
+      "fine": {
+        "labels": 55,
+        "metrics": {
+          "global": {
+            "correct": 55,
+            "accuracy": 0.07275132275132275
+          },
+          "markov": {
+            "correct": 369,
+            "accuracy": 0.4880952380952381
+          },
+          "suffix": {
+            "correct": 369,
+            "accuracy": 0.4880952380952381
+          }
+        }
+      },
+      "coarse": {
+        "labels": 27,
+        "metrics": {
+          "global": {
+            "correct": 289,
+            "accuracy": 0.38227513227513227
+          },
+          "markov": {
+            "correct": 397,
+            "accuracy": 0.5251322751322751
+          },
+          "suffix": {
+            "correct": 398,
+            "accuracy": 0.5264550264550265
+          }
+        }
+      }
+    }
+  }
+}

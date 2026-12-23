@@ -29,16 +29,20 @@ def handler(graph):
                     if case not in graph.test: raise ValueError("Select a held-out case")
                     bs=graph.prefix(case,asof)
                     if not bs: raise ValueError("No completed events at the requested time")
-                    r=graph.claims(bs[-1],bs[-2] if len(bs)>1 else None,graph.train,asof)
+                    mode=q.get("mode",["rolling"])[0]
+                    if mode not in {"rolling","fixed"}:raise ValueError("Only time-bounded rolling and fixed modes are allowed")
+                    refs=set(graph.cases) if mode=="rolling" else graph.train
+                    r=graph.claims(bs[-1],bs[-2] if len(bs)>1 else None,refs,asof)
+                    r["mode"]=mode
                     self.send_payload(200,{**r,"case":case,"asof":asof.isoformat(),"source_bucket":bs[-1].id,"decision":"review" if r["confidence"]>=.6 and r["ranking"] else "abstain",
                       "disclaimer":"Historical next-completion forecast; not an ERP instruction or causal diagnosis."});return
                 if u.path=="/api/results":
-                    self.send_payload(200,json.loads((ROOT/"results/summary.json").read_text()));return
+                    self.send_payload(200,json.loads((ROOT/"results/revision_summary.json").read_text()));return
                 self.send_payload(404,{"error":"Unknown endpoint"})
             except (KeyError,ValueError,IndexError) as e: self.send_payload(400,{"error":str(e)})
     return Handler
 def main():
     p=argparse.ArgumentParser();p.add_argument("--host",default="127.0.0.1");p.add_argument("--port",type=int,default=8765);a=p.parse_args()
-    g=FactoryGraph(load());print(f"FactoryKG: http://{a.host}:{a.port}",flush=True)
+    g=FactoryGraph(physical_events(load()));print(f"FactoryKG: http://{a.host}:{a.port}",flush=True)
     ThreadingHTTPServer((a.host,a.port),handler(g)).serve_forever()
 if __name__=="__main__":main()

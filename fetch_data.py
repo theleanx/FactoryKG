@@ -1,8 +1,11 @@
-"""Fetch exact public CSV mirror, then verify SHA-256. No raw data redistribution."""
+"""Fetch pinned public mirrors and verify exact hashes. Raw data not redistributed."""
 import urllib.request,hashlib
 from factorykg import DATA,SHA256
-URL="https://raw.githubusercontent.com/AutomatedProcessImprovement/pm4py-wrapper/main/tests/assets/input/Production.csv"
+MIRRORS=[
+ (DATA,"https://raw.githubusercontent.com/AutomatedProcessImprovement/pm4py-wrapper/main/tests/assets/input/Production.csv",SHA256),
+ (DATA.parent/"Production_Event_Log.csv","https://raw.githubusercontent.com/amosshunfann97/PMChat/main/pmchatbot/Production_Event_Log.csv","c9582d2c249596eb3f86c9ef2afbc92024a7d0e1f01d17712e699508211dc8b3")]
 if __name__=="__main__":
-    b=urllib.request.urlopen(URL,timeout=60).read()
-    if hashlib.sha256(b).hexdigest()!=SHA256: raise SystemExit("Mirror changed; do not substitute silently. Locate Git blob 6da259165e5e06b3d05c72087b4b88ee325bea37.")
-    DATA.parent.mkdir(exist_ok=True);DATA.write_bytes(b);print("Verified",DATA,SHA256)
+    for path,url,digest in MIRRORS:
+        b=urllib.request.urlopen(url,timeout=60).read()
+        if hashlib.sha256(b).hexdigest()!=digest:raise SystemExit(f"Mirror changed: {url}; do not substitute silently")
+        path.parent.mkdir(exist_ok=True);path.write_bytes(b);print("Verified",path,digest)

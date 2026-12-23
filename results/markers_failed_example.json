@@ -1,0 +1,279 @@
+{
+  "query": {
+    "case": "Case109",
+    "asof": "2012-03-05T11:43:00+00:00",
+    "current": "Turning & Milling",
+    "previous": "Turning & Milling Q.C.",
+    "resource": "ID4529",
+    "actual": "Turning & Milling Q.C.",
+    "target_time": "2012-03-05T13:21:00+00:00",
+    "global": "Turning & Milling",
+    "global_top3": true,
+    "global_score": 0.27097163548581776,
+    "markov": "Turning & Milling",
+    "markov_top3": true,
+    "markov_score": 0.6726057906458798,
+    "suffix": "Turning & Milling",
+    "suffix_top3": true,
+    "suffix_score": 0.676923076923077,
+    "graph": "Turning & Milling",
+    "graph_top3": true,
+    "graph_score": 0.75,
+    "graph_tier": "resource",
+    "graph_support": 48,
+    "graph_distribution": "{\"Turning & Milling\": 36, \"Turning & Milling Q.C.\": 9, \"Turning Q.C.\": 3}",
+    "graph_future": 0,
+    "graph_future_winning": 0,
+    "rolling_graph": "Turning & Milling",
+    "rolling_graph_top3": true,
+    "rolling_graph_score": 0.9166666666666666,
+    "rolling_graph_tier": "joint",
+    "rolling_graph_support": 12,
+    "rolling_graph_distribution": "{\"Turning & Milling\": 11, \"Turning & Milling Q.C.\": 1}",
+    "rolling_graph_future": 0,
+    "rolling_graph_future_winning": 0
+  },
+  "forecast": {
+    "ranking": [
+      "Turning & Milling",
+      "Turning & Milling Q.C."
+    ],
+    "support": 12,
+    "tier": "joint",
+    "confidence": 0.9166666666666666,
+    "distribution": {
+      "Turning & Milling": 11,
+      "Turning & Milling Q.C.": 1
+    },
+    "evidence": [
+      {
+        "case": "Case108",
+        "previous_bucket": "B:Case108:2012-02-27T13:40:00+00:00",
+        "source_bucket": "B:Case108:2012-02-27T14:13:00+00:00",
+        "target_bucket": "B:Case108:2012-02-27T17:38:00+00:00",
+        "source_events": [
+          "E:161"
+        ],
+        "target_events": [
+          {
+            "id": "E:163",
+            "row": 163,
+            "sha256": "cdfaaa1a65f0f5ddf5b1f5e7585ae9ff4579ad85fe61630da7c77b817b68d58b"
+          }
+        ],
+        "observed_at": "2012-02-27T17:38:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case110",
+        "previous_bucket": "B:Case110:2012-03-01T16:00:00+00:00",
+        "source_bucket": "B:Case110:2012-03-01T17:36:00+00:00",
+        "target_bucket": "B:Case110:2012-03-01T20:46:00+00:00",
+        "source_events": [
+          "E:221"
+        ],
+        "target_events": [
+          {
+            "id": "E:223",
+            "row": 223,
+            "sha256": "1d8293b173758c9351ed89e1e0b0cb82a6ad579ff499d01f2a117657640281be"
+          }
+        ],
+        "observed_at": "2012-03-01T20:46:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case210",
+        "previous_bucket": "B:Case210:2012-01-05T12:35:00+00:00",
+        "source_bucket": "B:Case210:2012-01-05T22:00:00+00:00",
+        "target_bucket": "B:Case210:2012-01-06T05:00:00+00:00",
+        "source_events": [
+          "E:1781"
+        ],
+        "target_events": [
+          {
+            "id": "E:1782",
+            "row": 1782,
+            "sha256": "c255f7617876de5ce9c45a494b3bb93fc1d0ba45b3f6db80f357885d2607f3fc"
+          }
+        ],
+        "observed_at": "2012-01-06T05:00:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case212",
+        "previous_bucket": "B:Case212:2012-02-28T13:17:00+00:00",
+        "source_bucket": "B:Case212:2012-02-28T22:47:00+00:00",
+        "target_bucket": "B:Case212:2012-02-29T06:34:00+00:00",
+        "source_events": [
+          "E:1820"
+        ],
+        "target_events": [
+          {
+            "id": "E:1821",
+            "row": 1821,
+            "sha256": "dff428ff10607bab84c64e34ea380bdbce8dd7c6badf6b55673f1d952173c7d1"
+          }
+        ],
+        "observed_at": "2012-02-29T06:34:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case234",
+        "previous_bucket": "B:Case234:2012-02-15T15:00:00+00:00",
+        "source_bucket": "B:Case234:2012-02-15T20:52:00+00:00",
+        "target_bucket": "B:Case234:2012-02-15T23:00:00+00:00",
+        "source_events": [
+          "E:2186"
+        ],
+        "target_events": [
+          {
+            "id": "E:2187",
+            "row": 2187,
+            "sha256": "3bc3fbf7c18fbcd5b4ec8ef2765138e1f4ea37a423eefefe01df60029f34f545"
+          }
+        ],
+        "observed_at": "2012-02-15T23:00:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case234",
+        "previous_bucket": "B:Case234:2012-02-16T13:40:00+00:00",
+        "source_bucket": "B:Case234:2012-02-16T20:48:00+00:00",
+        "target_bucket": "B:Case234:2012-02-17T04:46:00+00:00",
+        "source_events": [
+          "E:2191"
+        ],
+        "target_events": [
+          {
+            "id": "E:2192",
+            "row": 2192,
+            "sha256": "0b6b173a04c8a01723e063d35e95d88be9bff09a724429beb37833d506eb38c8"
+          }
+        ],
+        "observed_at": "2012-02-17T04:46:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case239",
+        "previous_bucket": "B:Case239:2012-01-15T16:29:00+00:00",
+        "source_bucket": "B:Case239:2012-01-15T18:39:00+00:00",
+        "target_bucket": "B:Case239:2012-01-16T07:37:00+00:00",
+        "source_events": [
+          "E:2339"
+        ],
+        "target_events": [
+          {
+            "id": "E:2341",
+            "row": 2341,
+            "sha256": "fec7bb8fe2814be81dc8878faea87401f506af0623595c8222f67789a98a986a"
+          }
+        ],
+        "observed_at": "2012-01-16T07:37:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case243",
+        "previous_bucket": "B:Case243:2012-01-16T17:48:00+00:00",
+        "source_bucket": "B:Case243:2012-01-16T21:39:00+00:00",
+        "target_bucket": "B:Case243:2012-01-17T15:44:00+00:00",
+        "source_events": [
+          "E:2445"
+        ],
+        "target_events": [
+          {
+            "id": "E:2446",
+            "row": 2446,
+            "sha256": "ff604bb40c73baabba0a8d38fbe55ad0a3a28ecd5ec5dc0b9c51bce6dd2f231f"
+          }
+        ],
+        "observed_at": "2012-01-17T15:44:00+00:00",
+        "target_activity": "Turning & Milling Q.C.",
+        "supports_prediction": false
+      },
+      {
+        "case": "Case260",
+        "previous_bucket": "B:Case260:2012-01-30T15:29:00+00:00",
+        "source_bucket": "B:Case260:2012-01-30T20:49:00+00:00",
+        "target_bucket": "B:Case260:2012-01-31T04:28:00+00:00",
+        "source_events": [
+          "E:2896"
+        ],
+        "target_events": [
+          {
+            "id": "E:2897",
+            "row": 2897,
+            "sha256": "166224da74528ef386788af5f90f2e4aebde510d61781ca5d38bce1a63b8db5d"
+          }
+        ],
+        "observed_at": "2012-01-31T04:28:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case28",
+        "previous_bucket": "B:Case28:2012-02-14T12:26:00+00:00",
+        "source_bucket": "B:Case28:2012-02-15T20:52:00+00:00",
+        "target_bucket": "B:Case28:2012-02-16T00:52:00+00:00",
+        "source_events": [
+          "E:3379"
+        ],
+        "target_events": [
+          {
+            "id": "E:3380",
+            "row": 3380,
+            "sha256": "5b44f640abaaca2d2411cb59e6dcb701fdc0c925603549bc2ebeb21190893745"
+          }
+        ],
+        "observed_at": "2012-02-16T00:52:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case30",
+        "previous_bucket": "B:Case30:2012-02-29T15:00:00+00:00",
+        "source_bucket": "B:Case30:2012-02-29T17:38:00+00:00",
+        "target_bucket": "B:Case30:2012-02-29T21:00:00+00:00",
+        "source_events": [
+          "E:3467"
+        ],
+        "target_events": [
+          {
+            "id": "E:3469",
+            "row": 3469,
+            "sha256": "1fe2dc5406671fafbb02df44a2aa2ba82af9ed22e5f0157d652a531a31a39d2f"
+          }
+        ],
+        "observed_at": "2012-02-29T21:00:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      },
+      {
+        "case": "Case87",
+        "previous_bucket": "B:Case87:2012-02-17T16:23:00+00:00",
+        "source_bucket": "B:Case87:2012-02-19T04:15:00+00:00",
+        "target_bucket": "B:Case87:2012-02-19T11:48:00+00:00",
+        "source_events": [
+          "E:4668"
+        ],
+        "target_events": [
+          {
+            "id": "E:4669",
+            "row": 4669,
+            "sha256": "dadbb85d3a0e266b40f9c449f98f8357584d483ad8db0e29c76f203909cbb43f"
+          }
+        ],
+        "observed_at": "2012-02-19T11:48:00+00:00",
+        "target_activity": "Turning & Milling",
+        "supports_prediction": true
+      }
+    ]
+  }
+}

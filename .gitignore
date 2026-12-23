@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
-data/Production.csv
+data/*.csv
+results/*_predictions.csv
 .venv/

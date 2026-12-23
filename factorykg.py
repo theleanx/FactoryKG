@@ -67,7 +67,7 @@ def load(path=DATA, check=True):
             yield Event(f"E:{i}",fields[1],fields[2],fields[3],start,end,i,h)
 
 class FactoryGraph:
-    def __init__(self, events):
+    def __init__(self, events, cutoff=CUTOFF):
         self.events=tuple(events)
         self.nodes={}; self.edges=[]
         groups=defaultdict(list)
@@ -95,8 +95,8 @@ class FactoryGraph:
                     if bs[i-1].activity and b.activity:
                         tr=Transition(bs[i-2] if i>=2 else None,bs[i-1],b)
                         self.transitions.append(tr);self.by_activity[tr.source.activity].append(tr)
-        self.train={c for c,(s,e) in self.spans.items() if e<CUTOFF}
-        self.test={c for c,(s,e) in self.spans.items() if s>=CUTOFF}
+        self.train={c for c,(s,e) in self.spans.items() if e<cutoff}
+        self.test={c for c,(s,e) in self.spans.items() if s>=cutoff}
     def visible(self, t, cases, asof, exclude, bounded=True):
         return (t.source.case in cases and t.source.case!=exclude and
                 (not bounded or t.target.time<=asof))
@@ -104,9 +104,9 @@ class FactoryGraph:
         return [t for t in self.by_activity[b.activity] if self.visible(t,cases,asof,b.case,bounded)]
     def prefix(self,case,asof):
         return [b for b in self.cases[case] if b.time<=asof]
-    def forecast(self,b,prev,cases,method="graph",asof=None,bounded=True):
+    def forecast(self,b,prev,cases,method="graph",asof=None,bounded=True,min_support=5,order=None):
         asof=asof or b.time
-        if b.time>asof or not b.activity: return {"ranking":[],"support":0,"tier":"ambiguous","evidence":[],"confidence":0}
+        if b.time>asof or not b.activity: return {"ranking":[],"support":0,"tier":"ambiguous","evidence":[],"confidence":0,"distribution":{}}
         global_t=[t for t in self.transitions if self.visible(t,cases,asof,b.case,bounded)]
         same=self.evidence(b,cases,asof,bounded)
         suffix=[t for t in same if prev and prev.activity and t.previous and t.previous.activity==prev.activity]
@@ -116,19 +116,20 @@ class FactoryGraph:
                "suffix":[("suffix",suffix),("activity",same),("global",global_t)],
                "graph":[("joint",joint),("resource",resource),("suffix",suffix),("activity",same),("global",global_t)]}
         # Fixed support rule for all context-specific tiers; no test-set hyperparameter tuning.
-        chosen=next(((name,ts) for name,ts in tiers[method] if len(ts)>=5 or name=="global"),("none",[]))
+        options=tiers[method] if order is None else [(name,dict(tiers["graph"])[name]) for name in order]
+        chosen=next(((name,ts) for name,ts in options if len(ts)>=min_support or name=="global"),("none",[]))
         name,ts=chosen
         counts=Counter(t.target.activity for t in ts)
         ordered=sorted(counts,key=lambda a:(-counts[a],a))
         n=len(ts)
         return {"ranking":ordered,"support":n,"tier":name,"confidence":counts[ordered[0]]/n if n else 0,
-                "evidence":[t for t in ts if ordered and t.target.activity==ordered[0]]}
+                "distribution":{a:counts[a] for a in ordered},"evidence":ts}
     def claims(self,b,prev,cases,asof=None,bounded=True):
         r=self.forecast(b,prev,cases,asof=asof,bounded=bounded)
         return {**r,"evidence":[{"case":t.source.case,"previous_bucket":t.previous.id if t.previous else None,
           "source_bucket":t.source.id,"target_bucket":t.target.id,"source_events":[e.id for e in t.source.events],
           "target_events":[{"id":e.id,"row":e.row,"sha256":e.sha} for e in t.target.events],
-          "observed_at":t.target.time.isoformat(),"target_activity":t.target.activity} for t in r["evidence"]]}
+          "observed_at":t.target.time.isoformat(),"target_activity":t.target.activity,"supports_prediction":bool(r["ranking"] and t.target.activity==r["ranking"][0])} for t in r["evidence"]]}
     def queries(self,cases):
         for c in sorted(cases):
             bs=self.cases[c]
@@ -136,6 +137,10 @@ class FactoryGraph:
                 target=bs[i+1]
                 if b.activity and target.activity:
                     yield b,bs[i-1] if i else None,target
+
+def physical_events(events):
+    """Exclude only explicit synthetic boundary markers, retaining raw row IDs."""
+    return (e for e in events if e.activity not in {"Start","End"})
 
 def summary(g):
     return {"rows":len(g.events),"cases":len(g.cases),"buckets":sum(map(len,g.cases.values())),

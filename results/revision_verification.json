@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "targets": 724,
+    "graph_queries": 724,
+    "graph_paths": 33590,
+    "rolling_graph_queries": 724,
+    "rolling_graph_paths": 58749,
+    "leaky_graph_queries": 724,
+    "leaky_graph_paths": 68387
+  },
+  "markers": {
+    "targets": 721,
+    "graph_queries": 721,
+    "graph_paths": 34534,
+    "rolling_graph_queries": 721,
+    "rolling_graph_paths": 61806,
+    "leaky_graph_queries": 721,
+    "leaky_graph_paths": 71148
+  }
+}

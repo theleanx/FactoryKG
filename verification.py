@@ -1,25 +1,36 @@
-"""Independent query-target and evidence identity consistency check from SQL + raw CSV."""
-import csv,json,hashlib,sqlite3
+"""Independently reconstruct selected-tier distributions and target labels from raw CSV.
+Does not call graph.forecast; reads the saved per-query result rows."""
+import csv, json, gzip
 from pathlib import Path
-from factorykg import DATA,utc,CUTOFF
-from evaluate import baseline_sql
-con=baseline_sql(None)
-with DATA.open(newline='',encoding='utf-8-sig') as f:
-    source={i:r for i,r in enumerate(csv.DictReader(f),2)}
-spans={}
-for r in source.values():
-    c=r['case:concept:name']; s=utc(r['start_timestamp']);e=utc(r['time:timestamp'])
-    old=spans.get(c,(s,e));spans[c]=(min(s,old[0]),max(e,old[1]))
-rs=list(csv.DictReader(open('results/predictions.csv')))
-target_mismatches=evidence_mismatches=proofs=0
-for r in rs:
-    actual=con.execute('SELECT nt, na FROM transitions WHERE c=? AND t=?',(r['case'],r['asof'])).fetchone()
-    target_mismatches+=int(actual!=(r['target_time'],r['actual']))
-    for evidence in filter(None,r['evidence'].split(';')):
-        _,c,t=evidence.split(':',2);proofs+=1
-        rows=con.execute('SELECT a FROM buckets WHERE c=? AND t=?',(c,t)).fetchall()
-        evidence_mismatches+=int(rows!=[(r['graph'],)] or c==r['case'] or utc(t)>utc(r['asof']) or spans[c][1]>=CUTOFF)
-result={'heldout_rows':len(rs),'target_mismatches':target_mismatches,'evidence_occurrences':proofs,'evidence_mismatches':evidence_mismatches}
-Path('results/verification.json').write_text(json.dumps(result,indent=2)+'\n')
-print(result)
-assert not target_mismatches and not evidence_mismatches
+from collections import Counter
+from factorykg import *
+from evaluate_v2 import sql_raw,sql_evidence
+ROOT=Path(__file__).parent
+def verify():
+    results={}
+    for name,markerless in [('primary',True),('markers',False)]:
+        g=FactoryGraph(physical_events(load()) if markerless else load())
+        db=sql_raw(markerless)
+        queries={(b.case,b.time.isoformat()):(b,p,t) for b,p,t in g.queries(g.test)}
+        src=ROOT/'results'/f'{name}_predictions.csv.gz'
+        rs=list(csv.DictReader(gzip.open(src,'rt',encoding='utf8')))
+        assert len(rs)==len(queries) and len({(r['case'],r['asof']) for r in rs})==len(queries)
+        checked=Counter()
+        for r in rs:
+            b,p,t=queries[(r['case'],r['asof'])]
+            row=db.execute('select nt,na from transitions where c=? and t=?',(r['case'],r['asof'])).fetchone()
+            assert row and (row['nt'],row['na'])==(r['target_time'],r['actual'])
+            checked['targets']+=1
+            for key,cs,bounded in [('graph',g.train,True),('rolling_graph',None,True),('leaky_graph',None,False)]:
+                tier,paths=sql_evidence(db,b,p,cs,b.time,bounded)
+                counts=Counter(x['na'] for x in paths)
+                ranked=sorted(counts,key=lambda k:(-counts[k],k))
+                assert tier==r[key+'_tier'] and len(paths)==int(r[key+'_support'])
+                assert dict(counts)==json.loads(r[key+'_distribution'])
+                assert (ranked[0] if ranked else '')==r[key]
+                assert sum(utc(x['nt'])>b.time for x in paths)==int(r[key+'_future'])
+                checked[key+'_queries']+=1;checked[key+'_paths']+=len(paths)
+        db.close();results[name]=dict(checked)
+    (ROOT/'results'/'revision_verification.json').write_text(json.dumps(results,indent=2)+'\n')
+    print(json.dumps(results,indent=2))
+if __name__=='__main__':verify()

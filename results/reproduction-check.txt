@@ -1,1 +1,0 @@
-Second local evaluation: all non-timing summary fields and the complete predictions.csv matched the first execution byte-for-byte (CSV) or by parsed JSON equality. Original timing run retained.

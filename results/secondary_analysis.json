@@ -1,0 +1,202 @@
+{
+  "common_query_pairs": 658,
+  "marker_free_only": 66,
+  "markers_only": 63,
+  "common_metrics": {
+    "graph": {
+      "marker_free_correct": 343,
+      "markers_correct": 343
+    },
+    "rolling_graph": {
+      "marker_free_correct": 346,
+      "markers_correct": 348
+    },
+    "leaky_graph": {
+      "marker_free_correct": 348,
+      "markers_correct": 351
+    },
+    "suffix": {
+      "marker_free_correct": 347,
+      "markers_correct": 350
+    },
+    "markov": {
+      "marker_free_correct": 342,
+      "markers_correct": 348
+    },
+    "logistic": {
+      "marker_free_correct": 350,
+      "markers_correct": 350
+    }
+  },
+  "same_coverage_descriptive": {
+    "41": {
+      "graph": {
+        "correct": 29,
+        "accuracy": 0.7073170731707317,
+        "wilson95": [
+          0.5552053227700284,
+          0.8239081237388657
+        ]
+      },
+      "suffix": {
+        "correct": 26,
+        "accuracy": 0.6341463414634146,
+        "wilson95": [
+          0.4812070108791201,
+          0.7641016898031056
+        ]
+      },
+      "logistic": {
+        "correct": 34,
+        "accuracy": 0.8292682926829268,
+        "wilson95": [
+          0.6873738759959581,
+          0.91474748022405
+        ]
+      },
+      "rolling_graph": {
+        "correct": 30,
+        "accuracy": 0.7317073170731707,
+        "wilson95": [
+          0.5806646689292336,
+          0.8430503595218832
+        ]
+      },
+      "rolling_suffix": {
+        "correct": 28,
+        "accuracy": 0.6829268292682927,
+        "wilson95": [
+          0.5301580035565572,
+          0.8043538610101142
+        ]
+      }
+    },
+    "96": {
+      "graph": {
+        "correct": 78,
+        "accuracy": 0.8125,
+        "wilson95": [
+          0.7229774574820691,
+          0.8779753001068837
+        ]
+      },
+      "suffix": {
+        "correct": 66,
+        "accuracy": 0.6875,
+        "wilson95": [
+          0.5890812009308731,
+          0.7714904536224986
+        ]
+      },
+      "logistic": {
+        "correct": 78,
+        "accuracy": 0.8125,
+        "wilson95": [
+          0.7229774574820691,
+          0.8779753001068837
+        ]
+      },
+      "rolling_graph": {
+        "correct": 76,
+        "accuracy": 0.7916666666666666,
+        "wilson95": [
+          0.6999975294751408,
+          0.8608917109412153
+        ]
+      },
+      "rolling_suffix": {
+        "correct": 66,
+        "accuracy": 0.6875,
+        "wilson95": [
+          0.5890812009308731,
+          0.7714904536224986
+        ]
+      }
+    },
+    "252": {
+      "graph": {
+        "correct": 176,
+        "accuracy": 0.6984126984126984,
+        "wilson95": [
+          0.6391172791088754,
+          0.7517497854433352
+        ]
+      },
+      "suffix": {
+        "correct": 169,
+        "accuracy": 0.6706349206349206,
+        "wilson95": [
+          0.6104262178017141,
+          0.7257194577131869
+        ]
+      },
+      "logistic": {
+        "correct": 184,
+        "accuracy": 0.7301587301587301,
+        "wilson95": [
+          0.6722024199949772,
+          0.7812033748855871
+        ]
+      },
+      "rolling_graph": {
+        "correct": 166,
+        "accuracy": 0.6587301587301587,
+        "wilson95": [
+          0.598199402861068,
+          0.7144942487807004
+        ]
+      },
+      "rolling_suffix": {
+        "correct": 166,
+        "accuracy": 0.6587301587301587,
+        "wilson95": [
+          0.598199402861068,
+          0.7144942487807004
+        ]
+      }
+    },
+    "423": {
+      "graph": {
+        "correct": 278,
+        "accuracy": 0.6572104018912529,
+        "wilson95": [
+          0.6107455173114265,
+          0.7008455834393328
+        ]
+      },
+      "suffix": {
+        "correct": 284,
+        "accuracy": 0.6713947990543735,
+        "wilson95": [
+          0.6252660309739617,
+          0.7144385525513022
+        ]
+      },
+      "logistic": {
+        "correct": 276,
+        "accuracy": 0.6524822695035462,
+        "wilson95": [
+          0.6059152257513511,
+          0.6963047140745735
+        ]
+      },
+      "rolling_graph": {
+        "correct": 277,
+        "accuracy": 0.6548463356973995,
+        "wilson95": [
+          0.6083297611905794,
+          0.6985757590977624
+        ]
+      },
+      "rolling_suffix": {
+        "correct": 286,
+        "accuracy": 0.6761229314420804,
+        "wilson95": [
+          0.6301162537652623,
+          0.7189594906848364
+        ]
+      }
+    }
+  },
+  "tie_break": "score descending, then case ID and UTC timestamp; equal score ties arbitrary; not an operating policy"
+}

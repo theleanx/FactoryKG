@@ -2,7 +2,7 @@ import unittest,threading,urllib.request,json
 from http.server import ThreadingHTTPServer
 from factorykg import *
 from app import handler
-from evaluate import baseline_sql
+from evaluate_v2 import sql_raw,sql_evidence
 class TestFactoryKG(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -26,13 +26,19 @@ class TestFactoryKG(unittest.TestCase):
         self.assertTrue(r["evidence"])
         for x in r["evidence"]:
             self.assertLessEqual(utc(x["observed_at"]),self.b.time)
-            self.assertEqual(x["target_activity"],r["ranking"][0])
+            self.assertEqual(x["supports_prediction"],x["target_activity"]==r["ranking"][0])
     def test_timezone(self):
         with self.assertRaises(ValueError): utc("2012-03-01T00:00:00")
     def test_sql_oracle(self):
-        db=baseline_sql(self.g);b=self.b
+        db=sql_raw(False);b=self.b
         rows=db.execute("SELECT c,t,nt FROM transitions WHERE a=? AND c<>? AND nt<=?",(b.activity,b.case,b.time.isoformat())).fetchall()
-        self.assertEqual(set(rows),{t.key for t in self.g.evidence(b,set(self.g.cases),b.time)})
+        self.assertEqual({tuple(x) for x in rows},{t.key for t in self.g.evidence(b,set(self.g.cases),b.time)})
+    def test_full_distribution(self):
+        g=FactoryGraph(physical_events(load()));b,p,t=next(g.queries(g.test));f=g.claims(b,p,set(g.cases));self.assertEqual(sum(f["distribution"].values()),f["support"]);self.assertEqual(len(f["evidence"]),f["support"]);self.assertEqual(Counter(x["target_activity"] for x in f["evidence"]),f["distribution"]);self.assertTrue(all(utc(x["observed_at"])<=b.time and x["case"]!=b.case for x in f["evidence"]))
+    def test_marker_removal(self):
+        g=FactoryGraph(physical_events(load()));self.assertEqual(len(g.events),4503);self.assertEqual(sum(b.activity is None for bs in g.cases.values() for b in bs),28);self.assertEqual(g.test,self.g.test)
+    def test_selected_tier_sql(self):
+        g=FactoryGraph(physical_events(load()));db=sql_raw(True);b,p,t=next(g.queries(g.test));f=g.forecast(b,p,set(g.cases));tier,rows=sql_evidence(db,b,p,None,b.time,True);self.assertEqual(tier,f["tier"]);self.assertEqual({(x["c"],x["t"],x["nt"],x["na"]) for x in rows},{(*x.key,x.target.activity) for x in f["evidence"]})
     def test_http(self):
         srv=ThreadingHTTPServer(("127.0.0.1",0),handler(self.g));th=threading.Thread(target=srv.serve_forever,daemon=True);th.start()
         base=f"http://127.0.0.1:{srv.server_port}"
@@ -40,7 +46,8 @@ class TestFactoryKG(unittest.TestCase):
             self.assertEqual(json.load(urllib.request.urlopen(base+"/api/overview"))["cases"],225)
             from urllib.parse import urlencode
             q=urlencode({"case":self.b.case,"asof":self.b.time.isoformat()})
-            self.assertTrue(json.load(urllib.request.urlopen(base+"/api/forecast?"+q))["ranking"])
+            response=json.load(urllib.request.urlopen(base+"/api/forecast?"+q));self.assertTrue(response["ranking"]);self.assertEqual(response["mode"],"rolling");self.assertEqual(response["support"],len(response["evidence"]));self.assertEqual(response["support"],sum(response["distribution"].values()))
+            with self.assertRaises(urllib.error.HTTPError):urllib.request.urlopen(base+"/api/forecast?"+q+"&mode=leaky")
             self.assertTrue(json.load(urllib.request.urlopen(base+"/api/case?"+q))["visible_buckets"])
             with self.assertRaises(urllib.error.HTTPError): urllib.request.urlopen(base+"/api/forecast?case=bad")
         finally: srv.shutdown();srv.server_close();th.join()

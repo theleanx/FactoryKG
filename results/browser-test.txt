@@ -1,1 +1,0 @@
-Browser UI validation could not execute in this environment: Playwright's bundled Chromium executable was absent, and /usr/bin/chromium could not launch because its executable was missing. The HTTP API integration test passed. No browser screenshot or browser-test success is claimed.

@@ -1,26 +1,35 @@
+"""Regenerate revised figures from actual executed benchmark outputs."""
+import json
 from pathlib import Path
-import json, matplotlib
+import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-import numpy as np
 from matplotlib.patches import FancyBboxPatch
-root=Path(__file__).parent; f=root/'figures';s=json.loads((root/'results/summary.json').read_text())
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.spines.top':False,'axes.spines.right':False,'axes.labelsize':9,'xtick.labelsize':8,'ytick.labelsize':8})
-fig,ax=plt.subplots(figsize=(4.1,3.3));ax.set_xlim(0,10);ax.set_ylim(0,10);ax.axis('off')
-def box(x,y,w,h,t,fc='#edf3f5'):
-  ax.add_patch(FancyBboxPatch((x-w/2,y-h/2),w,h,boxstyle='round,pad=.04,rounding_size=.12',facecolor=fc,edgecolor='#233d4f',linewidth=1))
-  ax.text(x,y,t,ha='center',va='center',fontsize=8)
-def arr(a,b):ax.annotate('',xy=b,xytext=a,arrowprops={'arrowstyle':'->','lw':1,'color':'#233d4f'})
-box(5,9.05,8.4,1,'CSV: case, activity, resource, timestamps')
-box(5,7.45,8.4,1.05,'UTC completion buckets\nsource row + fingerprint')
-arr((5,8.55),(5,7.99))
-box(1.7,5.65,2.6,.95,'Case / bucket');box(5,5.65,2.7,.95,'Event');box(8.3,5.65,2.6,.95,'Activity / resource')
-arr((3.0,5.65),(3.65,5.65));arr((6.35,5.65),(7,5.65));arr((5,6.9),(5,6.15))
-box(5,3.95,8.4,1.05,'NEXT_BUCKET paths\nvisible when target completion ≤ as-of')
-arr((1.7,5.15),(3.2,4.48));arr((5,5.15),(5,4.48))
-box(5,2.3,8.4,1.05,'Context matching + fixed fallback\nranked next activities; support share')
-arr((5,3.42),(5,2.83))
-box(5,.65,8.4,1.05,'Read-only tool API\nevidence IDs, timestamps, abstention',fc='#e0eee9')
-arr((5,1.77),(5,1.18));fig.savefig(f/'architecture.png',dpi=300,bbox_inches='tight',pad_inches=.03);plt.close(fig)
-fig,ax=plt.subplots(figsize=(4.0,2.3));n=['Global','Markov','Suffix','Graph','Logistic'];logistic=json.loads((root/'results/sensitivity.json').read_text())['splits'][1]['metrics']['logistic'];a=[100*s['metrics'][m]['accuracy'] for m in ['global','markov','suffix','graph']]+[100*logistic['top1']];top3=[100*s['metrics'][m]['top3'] for m in ['global','markov','suffix','graph']]+[100*logistic['top3']];x=np.arange(len(n));ax.bar(x-.17,a,.34,label='Top-1',color='#28566e');ax.bar(x+.17,top3,.34,label='Top-3',color='#9ab6bd');ax.set_ylim(0,100);ax.set_ylabel('Accuracy (%)');ax.set_xticks(x,n);ax.legend(loc='upper left',frameon=False,ncols=2,fontsize=8);ax.grid(axis='y',alpha=.2);fig.tight_layout();fig.savefig(f/'accuracy.png',dpi=300);plt.close(fig)
-fig,ax=plt.subplots(figsize=(4.0,2.3));vals=s['selective'];threshold=[float(i) for i in vals];ax.plot(threshold,[100*z['coverage'] for z in vals.values()],marker='o',color='#28566e',label='Coverage');ax.plot(threshold,[100*z['accuracy'] for z in vals.values()],marker='s',color='#a8542e',label='Accuracy on retained');ax.set_ylim(0,100);ax.set_xlabel('Minimum support share');ax.set_ylabel('Percent');ax.set_xticks(threshold);ax.grid(alpha=.2);ax.legend(frameon=False,fontsize=8);fig.tight_layout();fig.savefig(f/'selective.png',dpi=300);plt.close(fig)
+ROOT=Path(__file__).parent
+R=ROOT/'results'; F=ROOT/'figures';F.mkdir(exist_ok=True)
+s=json.loads((R/'revision_summary.json').read_text())['primary']
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False})
+fig,ax=plt.subplots(figsize=(4.2,2.75));ax.set_xlim(0,12);ax.set_ylim(0,8);ax.axis('off')
+def box(x,y,w,h,t,fc='#eef3f4'):
+ ax.add_patch(FancyBboxPatch((x-w/2,y-h/2),w,h,boxstyle='round,pad=.05,rounding_size=.10',facecolor=fc,edgecolor='#244b62',linewidth=1));ax.text(x,y,t,ha='center',va='center',fontsize=8)
+def arr(a,b,label='',pos=None):
+ ax.annotate('',xy=b,xytext=a,arrowprops={'arrowstyle':'->','lw':1,'color':'#244b62'})
+ if label:ax.text(*(pos or ((a[0]+b[0])/2,(a[1]+b[1])/2)),label,fontsize=6.8,ha='center',va='center',bbox={'fc':'white','ec':'none','pad':.4})
+box(6,7.35,4.3,.72,'Production case c')
+box(3.1,5.8,3.4,.88,'Bucket u\ncompletion t(u)')
+box(8.9,5.8,3.4,.88,'Bucket v\ncompletion t(v)')
+arr((4.7,6.96),(3.5,6.25),'HAS_BUCKET',(3.9,6.64));arr((7.3,6.96),(8.5,6.25),'HAS_BUCKET',(8.1,6.64))
+arr((4.82,5.8),(7.17,5.8),'NEXT_BUCKET',(6,6.06))
+box(3.1,4.05,3.35,.72,'Source event(s)');box(8.9,4.05,3.35,.72,'Target event(s)')
+arr((3.1,5.35),(3.1,4.43),'HAS_EVENT',(3.1,4.9));arr((8.9,5.35),(8.9,4.43),'HAS_EVENT',(8.9,4.9))
+box(1.6,2.65,2.8,.74,'Activity label');box(4.65,2.65,2.8,.74,'Resource ID');box(8.9,2.65,3.4,.85,'Target row + SHA-256')
+arr((2.4,3.67),(1.6,3.03),'ACTIVITY',(1.72,3.47));arr((3.8,3.67),(4.65,3.03),'RESOURCE',(4.62,3.47));arr((8.9,3.67),(8.9,3.08))
+box(6,.92,11.2,1.02,'Eligible transition: other case, t(v) ≤ query time\nReturn full next-label distribution + all matching paths','#e2eee9')
+arr((3.1,2.25),(4.1,1.45));arr((8.9,2.2),(7.9,1.45))
+fig.savefig(F/'architecture.png',dpi=340,bbox_inches='tight',pad_inches=.03);plt.close(fig)
+fig,ax=plt.subplots(figsize=(4.1,2.65))
+for m,label,color,marker in [('graph','Fixed graph','#1f5a70','o'),('suffix','Fixed suffix','#d68138','s'),('logistic','Fixed logistic','#6368ac','^'),('rolling_graph','Rolling graph','#32846e','D'),('rolling_suffix','Rolling suffix','#a9526b','v')]:
+ a=[x for x in s['selective'][m] if x['n']]
+ ax.plot([100*x['coverage'] for x in a],[100*x['accuracy'] for x in a],marker=marker,ms=3.3,lw=1.1,label=label,color=color)
+ax.set_xlim(0,80);ax.set_ylim(45,105);ax.set_xlabel('Coverage (%)');ax.set_ylabel('Accuracy on retained forecasts (%)');ax.grid(alpha=.2);ax.legend(fontsize=6.6,loc='upper right',ncols=2,frameon=False);fig.tight_layout()
+fig.savefig(F/'selective.png',dpi=340);plt.close(fig)
