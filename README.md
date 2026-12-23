@@ -26,3 +26,5 @@ The output files under results/ were produced by actual execution. The CSV conta
 No live ERP, LLM, real-time data ingestion, operator trial, causal discovery, or external validation has been performed. Source data are historical and single-site. See SOFTWARE_RIGHTS.md. The manuscript is not published here pending submission and review instructions.
 
 Run `python verification.py` after evaluating to compare actual target labels and winning evidence with the raw-source SQL reconstruction. A browser UI test was attempted but Chromium was unavailable; HTTP endpoints are covered by automated integration tests.
+
+Optional: `python plot_results.py` after both experiment scripts to regenerate the manuscript's three figures. The supplied PNGs were generated using the measured results; font rendering can vary by host.
