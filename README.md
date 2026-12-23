@@ -24,3 +24,5 @@ The output files under results/ were produced by actual execution. The CSV conta
 721 next-completion queries from 63 held-out cases. Top-1: global 42.6%, Markov 54.5%, suffix 54.8%, graph 53.8%. The graph is **not superior on top-1**. The all-case retrieval audit observed 72,704 future transition occurrences without the temporal bound and zero with it, across 721 queries; 0 candidate-set discrepancies with SQL. This is a temporal predicate / implementation check, not independent evidence of policy superiority. Repeated transition occurrences are not unique events. See results/summary.json and sensitivity.json.
 
 No live ERP, LLM, real-time data ingestion, operator trial, causal discovery, or external validation has been performed. Source data are historical and single-site. See SOFTWARE_RIGHTS.md. The manuscript is not published here pending submission and review instructions.
+
+Run `python verification.py` after evaluating to compare actual target labels and winning evidence with the raw-source SQL reconstruction. A browser UI test was attempted but Chromium was unavailable; HTTP endpoints are covered by automated integration tests.

@@ -1,0 +1,107 @@
+{
+  "rows": 4953,
+  "cases": 225,
+  "buckets": 4630,
+  "activities": 26,
+  "resources": 48,
+  "nodes": 9882,
+  "edges": 23894,
+  "eligible_transitions": 4123,
+  "ambiguous_buckets": 251,
+  "train_cases": 109,
+  "test_cases": 67,
+  "crossing_cases": 49,
+  "cutoff": "2012-03-01T00:00:00+00:00",
+  "time_min": "2012-01-02T05:00:00+00:00",
+  "time_max": "2012-03-31T10:45:00+00:00",
+  "queries": 721,
+  "test_cases_with_queries": 63,
+  "test_possible_adjacent_pairs": 801,
+  "metrics": {
+    "global": {
+      "correct": 307,
+      "accuracy": 0.42579750346740636,
+      "top3": 0.6685159500693482,
+      "macro_f1": 0.03981841763942931
+    },
+    "markov": {
+      "correct": 393,
+      "accuracy": 0.5450762829403606,
+      "top3": 0.8280166435506241,
+      "macro_f1": 0.17788891673312712
+    },
+    "suffix": {
+      "correct": 395,
+      "accuracy": 0.5478502080443828,
+      "top3": 0.8238557558945908,
+      "macro_f1": 0.1841360079085936
+    },
+    "graph": {
+      "correct": 388,
+      "accuracy": 0.5381414701803051,
+      "top3": 0.8183079056865464,
+      "macro_f1": 0.2020413604191915
+    }
+  },
+  "graph_minus_suffix_case_bootstrap_95ci": [
+    -0.02944507361268403,
+    0.010115606936416185
+  ],
+  "graph_minus_markov_case_bootstrap_95ci": [
+    -0.026525198938992044,
+    0.013568521031207599
+  ],
+  "selective": {
+    "0.5": {
+      "n": 547,
+      "coverage": 0.7586685159500693,
+      "accuracy": 0.6197440585009141
+    },
+    "0.6": {
+      "n": 406,
+      "coverage": 0.5631067961165048,
+      "accuracy": 0.645320197044335
+    },
+    "0.7": {
+      "n": 200,
+      "coverage": 0.27739251040221913,
+      "accuracy": 0.725
+    },
+    "0.8": {
+      "n": 90,
+      "coverage": 0.12482662968099861,
+      "accuracy": 0.8222222222222222
+    },
+    "0.9": {
+      "n": 34,
+      "coverage": 0.047156726768377254,
+      "accuracy": 0.8529411764705882
+    }
+  },
+  "tiers": {
+    "resource": 206,
+    "global": 4,
+    "joint": 460,
+    "suffix": 41,
+    "activity": 10
+  },
+  "audit": {
+    "strict_candidates": 433924,
+    "unbounded_candidates": 506628,
+    "strict_future": 0,
+    "unbounded_future": 72704,
+    "queries_with_future": 714,
+    "sql_set_mismatches": 0,
+    "forecast_winning_evidence_occurrences": 18492,
+    "invalid_forecast_proof_occurrences": 0
+  },
+  "timing_ms": {
+    "forecast_median": 0.867396,
+    "forecast_p95": 1.431317,
+    "activity_lookup_median": 0.103136,
+    "activity_lookup_p95": 0.276027
+  },
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "data_sha256": "5eb11fc3a24afc6ae6d3ad4cd7ec96e491e3f53a1a6bd6cd40cb475e32c78c36"
+}

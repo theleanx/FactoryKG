@@ -1,0 +1,2 @@
+# Software rights and third-party data
+No open-source license grant is made by this notice. Repository availability is not a grant of rights beyond applicable terms. The author/rights holder must choose and authorize any code license. The external dataset is separate and retains its own rights and source terms; see DATA.md. External libraries used by the optional baseline are subject to their respective licenses. No client or employer data or code is intentionally included.
